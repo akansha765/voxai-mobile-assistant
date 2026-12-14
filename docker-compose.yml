@@ -1,0 +1,12 @@
+services:
+  server:
+    build: ./server
+    ports:
+      - "8787:8787"
+    env_file:
+      - path: ./server/.env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8787
+    restart: unless-stopped

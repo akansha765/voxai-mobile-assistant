@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "VoxAI",
+    "slug": "voxai-mobile-assistant",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.akansha765.voxai"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0B1020",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.akansha765.voxai",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "voxai",
+    "backgroundColor": "#0B1020",
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "VoxAI uses the microphone so you can talk to the assistant."
+        }
+      ]
+    ]
+  }
+}
