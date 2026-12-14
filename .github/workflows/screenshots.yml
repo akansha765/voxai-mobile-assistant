@@ -1,0 +1,50 @@
+name: Screenshots
+
+# Regenerates docs/screenshots from the real app (web build + mock-mode server)
+# and commits them. Run it from the Actions tab after UI changes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build server
+        working-directory: server
+        run: npm ci && npm run build
+
+      - name: Build the app for web
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_VOXAI_URL: ws://127.0.0.1:8799/v1/stream
+        run: |
+          npm ci
+          npx expo export --platform web --output-dir /tmp/web
+
+      - name: Install Playwright and sharp
+        run: |
+          npm install --no-save --no-package-lock playwright sharp
+          npx playwright install --with-deps chromium
+
+      - name: Take screenshots
+        run: |
+          (cd /tmp/web && python3 -m http.server 8090 &)
+          sleep 2
+          node scripts/screenshots.mjs
+
+      - name: Commit updated screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Update README screenshots"
+          git push
